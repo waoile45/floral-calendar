@@ -312,6 +312,7 @@ footer .script{font-size:1.5rem;margin-bottom:4px;color:rgba(201,162,39,.8)}
 /* ---------- bloom animation (SVG petals) ---------- */
 .bloom .petal{
   transform-origin:0px 0px;
+  transform:rotate(var(--rot,0deg));
   animation:bloomp .8s cubic-bezier(.2,.8,.3,1.15) backwards;
   animation-delay:var(--d,0s);
 }
@@ -404,7 +405,7 @@ const FLOWERS = [
  {m:6,d:10, fr:"Le Coquelicot", en:"Red Poppy",
   desc:"Every June, the wheat fields of Provence and Picardy turn scarlet overnight. The poppy is fragile — its petals fall if you pick it — so the French say it must be admired exactly where it stands.",
   mean:"Ardent love — a heart that catches fire quickly.",
-  song:{t:"Comptine d’un autre été", a:"Yann Tiersen"},
+  song:{t:"Comptine d’un autre été", a:"Yann Tiersen (Amélie)"},
   art:{shape:"poppy", c1:"#D8412F", c2:"#B5301F", center:"#2B2118"}},
 
  {m:6,d:11, fr:"Le Bleuet", en:"Cornflower",
@@ -429,7 +430,7 @@ const FLOWERS = [
  {m:6,d:14, fr:"La Pivoine", en:"Peony",
   desc:"Lush, extravagant, and gone in two weeks — the peony is the diva of French gardens. Legend says nymphs hid in its petals, which is why it became the flower of blushing.",
   mean:"Bashfulness — the lovely kind, when someone makes you blush.",
-  song:{t:"Comme des enfants", a:"Cœur de pirate"},
+  song:{t:"La Dispute", a:"Yann Tiersen (Amélie)"},
   art:{shape:"double", petals:8, rings:["#E2899E","#F2BCC9"], center:"#C96A82"}},
 
  {m:6,d:15, fr:"L'Iris", en:"Iris",
@@ -453,7 +454,7 @@ const FLOWERS = [
  {m:6,d:18, fr:"La Camomille", en:"Chamomile",
   desc:"It grows along French country roads and ends up in evening tisanes. The plant thrives the more it is walked on — the old books call it the flower of strength in adversity.",
   mean:"Patience — energy that grows under pressure.",
-  song:{t:"Dernière danse", a:"Indila"},
+  song:{t:"Vois sur ton chemin", a:"Les Choristes"},
   art:{shape:"daisy", petals:12, c1:"#F8F4E7", stroke:"#D9CFB5", center:"#E3A92E", small:true}},
 
  {m:6,d:19, fr:"La Capucine", en:"Nasturtium",
@@ -478,7 +479,7 @@ const FLOWERS = [
  {m:6,d:22, fr:"L'Hortensia", en:"Hydrangea",
   desc:"The pride of Brittany, where ocean air and acid soil turn the blooms an impossible blue. Whole house fronts disappear behind them in June. The same plant can flower blue, violet or pink depending on the earth it grows in.",
   mean:"Heartfelt gratitude — for being understood.",
-  song:{t:"Belle-Île-en-Mer", a:"Laurent Voulzy"},
+  song:{t:"Caresse sur l’océan", a:"Les Choristes"},
   art:{shape:"cluster", c1:"#9DB4D8", c2:"#C3B7DD", center:"#F2EBDA"}},
 
  {m:6,d:23, fr:"L'Œillet", en:"Carnation",
@@ -491,7 +492,7 @@ const FLOWERS = [
  {m:6,d:24, fr:"La Verveine", en:"Verbena",
   desc:"The Gauls and the Romans both believed verbena was magical — they used it in love potions and to bless their homes. Today the French mostly drink it as a calming tisane, but the old reputation remains.",
   mean:"Enchantment. (Use responsibly.)",
-  song:{t:"Les Yeux revolver", a:"Marc Lavoine"},
+  song:{t:"La Valse d’Amélie", a:"Yann Tiersen (Amélie)"},
   note:"Happy Kupala! Tonight, girls in Ukraine weave flower wreaths and set them afloat on the river to read their fate in love. Consider this whole garden my wreath, floating your way.",
   art:{shape:"cluster", c1:"#B06BB3", c2:"#C98BCB", center:"#F2EBDA", tiny:true}},
 
