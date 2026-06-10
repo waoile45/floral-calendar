@@ -355,19 +355,19 @@ footer .script{font-size:1.5rem;margin-bottom:4px;color:rgba(201,162,39,.8)}
   <h1>Un jardin <em>pour toi</em></h1>
   <p class="subtitle">
     A little French garden, made just for you. From the 10th of June to the
-    1st of July, one flower that grows in France blooms here every day —
-    with its story, and what it means in the old French
-    <i>language of flowers</i>. Come back each morning&nbsp;: something
+    1st of July, one flower that grows in France blooms here every day,
+    with its story and what it means in the old French
+    <i>language of flowers</i>. Come back each morning, something
     new will have opened.
   </p>
-  <div class="dates-rule">10 June — 1 July</div>
+  <div class="dates-rule">10 June · 1 July</div>
   <p class="today-line" id="todayLine"></p>
 </header>
 
 <main class="garden" id="garden" aria-label="Flower calendar"></main>
 
 <footer>
-  <span class="script" id="signLine">— P.</span>
+  <span class="script" id="signLine">P.</span>
   <div>chaque fleur pousse quelque part en France · every flower here grows somewhere in France</div>
 </footer>
 
@@ -386,11 +386,11 @@ footer .script{font-size:1.5rem;margin-bottom:4px;color:rgba(201,162,39,.8)}
    =================================================================== */
 const CONFIG = {
   herName : "Torii",       // son prénom → le titre devient "for Torii"
-  signature : "— P.",      // ta signature en bas de page
+  signature : "P.",        // ta signature en bas de page
   finalNote :              // le mot caché sous la carte à gratter du 1er juillet
-    "Twenty-two flowers, and not one of them as lovely as you. " +
-    "The last one, the Rose de Mai, grows in the hills just behind Cannes — " +
-    "come and see it with me. — P.",
+    "Twenty two flowers, and not one of them as lovely as you. " +
+    "The last one, the Rose de Mai, grows in the hills just behind Cannes. " +
+    "Come and see it with me. P.",
   startYear : 2026,
 };
 /* Astuce : ouvre le site avec  ?preview=1  à la fin de l'URL pour
@@ -403,137 +403,137 @@ const PREVIEW = new URLSearchParams(location.search).get('preview') === '1';
 /* shape types: poppy, daisy, round, pointed, double, rose, spike, cluster */
 const FLOWERS = [
  {m:6,d:10, fr:"Le Coquelicot", en:"Red Poppy",
-  desc:"Every June, the wheat fields of Provence and Picardy turn scarlet overnight. The poppy is fragile — its petals fall if you pick it — so the French say it must be admired exactly where it stands.",
-  mean:"Ardent love — a heart that catches fire quickly.",
+  desc:"Every June, the wheat fields of Provence and Picardy turn scarlet overnight. The poppy is so fragile that its petals fall the moment you pick it, so the French say you have to admire it right where it stands.",
+  mean:"Ardent love, a heart that catches fire quickly.",
   song:{t:"Comptine d’un autre été", a:"Yann Tiersen (Amélie)"},
   art:{shape:"poppy", c1:"#D8412F", c2:"#B5301F", center:"#2B2118"}},
 
  {m:6,d:11, fr:"Le Bleuet", en:"Cornflower",
   desc:"The cornflower grows wild at the edge of French grain fields, the exact blue of a summer evening. It keeps its colour even when dried, which is why it stands for things that last.",
-  mean:"Delicacy — and the quiet courage to hope.",
+  mean:"Delicacy, and the quiet courage to hope.",
   song:{t:"La Mer", a:"Charles Trenet"},
-  note:"Blue flowers scattered through golden wheat — in June, the French countryside quietly wears the colours of your flag. 💙💛",
+  note:"Blue flowers scattered through golden wheat. In June the French countryside quietly wears the colours of your flag. 💙💛",
   art:{shape:"daisy", petals:14, c1:"#4F6BC4", center:"#2E3F73", thin:true}},
 
  {m:6,d:12, fr:"La Marguerite", en:"Oxeye Daisy",
-  desc:"This is the flower of the famous French game effeuiller la marguerite — pulling petals one by one: « il m'aime… un peu… beaucoup… passionnément… à la folie ». He loves me a little, a lot, passionately, madly.",
-  mean:"Innocence — and a question one doesn't dare ask out loud.",
+  desc:"This is the flower of the famous French game effeuiller la marguerite, pulling petals one by one: « il m'aime… un peu… beaucoup… passionnément… à la folie ». He loves me a little, a lot, passionately, madly.",
+  mean:"Innocence, and a question one doesn't dare ask out loud.",
   song:{t:"Je veux", a:"Zaz"},
   art:{shape:"daisy", petals:16, c1:"#F8F4E7", stroke:"#D9CFB5", center:"#E8B33C", thin:true}},
 
  {m:6,d:13, fr:"La Lavande", en:"Lavender",
-  desc:"In late June the plateaux of Provence turn violet to the horizon, and the air itself smells of it. The Romans already used it to perfume their baths — its name comes from lavare, to wash.",
-  mean:"Devotion — calm, steady, and impossible to ignore.",
+  desc:"In late June the plateaux of Provence turn violet all the way to the horizon, and the air itself smells of it. The Romans already used it to perfume their baths. Its name comes from lavare, to wash.",
+  mean:"Devotion. Calm, steady, impossible to ignore.",
   song:{t:"Le Sud", a:"Nino Ferrer"},
   art:{shape:"spike", c1:"#8E7CC3", c2:"#7B6BB5"}},
 
  {m:6,d:14, fr:"La Pivoine", en:"Peony",
-  desc:"Lush, extravagant, and gone in two weeks — the peony is the diva of French gardens. Legend says nymphs hid in its petals, which is why it became the flower of blushing.",
-  mean:"Bashfulness — the lovely kind, when someone makes you blush.",
+  desc:"Lush, extravagant, and gone in two weeks. The peony is the diva of French gardens. Legend says nymphs used to hide in its petals, which is why it became the flower of blushing.",
+  mean:"Bashfulness, the lovely kind, when someone makes you blush.",
   song:{t:"La Dispute", a:"Yann Tiersen (Amélie)"},
   art:{shape:"double", petals:8, rings:["#E2899E","#F2BCC9"], center:"#C96A82"}},
 
  {m:6,d:15, fr:"L'Iris", en:"Iris",
-  desc:"The iris is France's royal flower: the fleur-de-lys on the shields of French kings was an iris, not a lily. It's named after the Greek goddess of the rainbow, messenger between worlds.",
-  mean:"A message is coming — and it is good news.",
+  desc:"The iris is France's royal flower: the fleur-de-lys on the shields of French kings was actually an iris, not a lily. It's named after the Greek goddess of the rainbow, messenger between worlds.",
+  mean:"A message is coming, and it is good news.",
   song:{t:"Message personnel", a:"Françoise Hardy"},
   art:{shape:"pointed", petals:6, c1:"#6D5FA8", center:"#E8B33C", long:true}},
 
  {m:6,d:16, fr:"Le Chèvrefeuille", en:"Honeysuckle",
   desc:"It climbs old stone walls all over the French countryside and releases its perfume only at dusk. In a famous medieval French poem, two lovers are compared to honeysuckle wound around a hazel tree: neither can live without the other.",
-  mean:"The bonds of love — sweet, and stronger than they look.",
+  mean:"The bonds of love. Sweet, and stronger than they look.",
   song:{t:"Je l’aime à mourir", a:"Francis Cabrel"},
   art:{shape:"pointed", petals:7, c1:"#F2C879", center:"#D8835B", slim:true}},
 
  {m:6,d:17, fr:"Le Myosotis", en:"Forget-me-not",
-  desc:"A tiny sky-blue flower that grows by French streams. Its name in every language is the same plea: ne m'oubliez pas — do not forget me. Small flower, enormous request.",
-  mean:"True love — and memory that refuses to fade.",
+  desc:"A tiny sky blue flower that grows by French streams. Its name in every language is the same little plea: ne m'oubliez pas, do not forget me. Small flower, enormous request.",
+  mean:"True love, and memory that refuses to fade.",
   song:{t:"Mon Amour", a:"Slimane"},
   art:{shape:"cluster", c1:"#7FA8D9", c2:"#9DBCE4", center:"#E8B33C", tiny:true}},
 
  {m:6,d:18, fr:"La Camomille", en:"Chamomile",
-  desc:"It grows along French country roads and ends up in evening tisanes. The plant thrives the more it is walked on — the old books call it the flower of strength in adversity.",
-  mean:"Patience — energy that grows under pressure.",
+  desc:"It grows along French country roads and ends up in evening tisanes. The plant actually thrives the more it is walked on. The old books call it the flower of strength in adversity.",
+  mean:"Patience. Energy that grows under pressure.",
   song:{t:"Vois sur ton chemin", a:"Les Choristes"},
   art:{shape:"daisy", petals:12, c1:"#F8F4E7", stroke:"#D9CFB5", center:"#E3A92E", small:true}},
 
  {m:6,d:19, fr:"La Capucine", en:"Nasturtium",
-  desc:"Bright orange and impossible to miss, it spills over balconies and kitchen gardens — Monet planted rivers of them at Giverny. The flowers are edible and taste, surprisingly, of pepper.",
-  mean:"The flame of love — declared in full colour.",
+  desc:"Bright orange and impossible to miss, it spills over balconies and kitchen gardens. Monet planted rivers of them at Giverny. The flowers are edible and taste, surprisingly, of pepper.",
+  mean:"The flame of love, declared in full colour.",
   song:{t:"Brûler le feu", a:"Juliette Armanet"},
   art:{shape:"round", petals:5, c1:"#E2762D", center:"#B33D1F"}},
 
  {m:6,d:20, fr:"Le Jasmin", en:"Jasmine",
-  desc:"Grasse, in the hills just above Cannes, is the perfume capital of the world, and jasmine is its treasure — picked by hand at dawn, before the sun steals the scent. On warm evenings the perfume drifts all the way down to the Croisette.",
-  mean:"Grace — and an attachment that perfumes everything.",
+  desc:"Grasse, in the hills just above Cannes, is the perfume capital of the world, and jasmine is its treasure. It is picked by hand at dawn, before the sun steals the scent. On warm evenings the perfume drifts all the way down to the Croisette.",
+  mean:"Grace, and an attachment that perfumes everything.",
   song:{t:"La Belle Vie", a:"Sacha Distel"},
   art:{shape:"round", petals:6, c1:"#F8F4E7", stroke:"#D9CFB5", center:"#E8B33C", slim:true}},
 
  {m:6,d:21, fr:"Le Tournesol", en:"Sunflower",
-  desc:"Today is the summer solstice — the longest day of the year — so here is the flower that worships the sun. Whole fields of them in southwest France turn their heads together, following the light from east to west.",
-  mean:"Adoration — turning toward the one who brings the light.",
+  desc:"Today is the summer solstice, the longest day of the year, so here is the flower that worships the sun. Whole fields of them in southwest France turn their heads together, following the light from east to west.",
+  mean:"Adoration. Turning toward the one who brings the light.",
   song:{t:"Aux Champs-Élysées", a:"Joe Dassin"},
-  note:"Соняшник — the sunflower is Ukraine’s national flower, blooming here on the summer solstice. And in France, June 21 is the Fête de la Musique: the whole country takes to the streets to play music. Hence today’s song — the one everybody sings along to.",
+  note:"Соняшник: the sunflower is Ukraine’s national flower, and it blooms here on the summer solstice. In France, June 21 is also the Fête de la Musique, when the whole country takes to the streets to play music. Hence today’s song, the one everybody sings along to.",
   art:{shape:"daisy", petals:20, c1:"#E8A91D", center:"#5C3A1E", seeds:true, thin:true}},
 
  {m:6,d:22, fr:"L'Hortensia", en:"Hydrangea",
   desc:"The pride of Brittany, where ocean air and acid soil turn the blooms an impossible blue. Whole house fronts disappear behind them in June. The same plant can flower blue, violet or pink depending on the earth it grows in.",
-  mean:"Heartfelt gratitude — for being understood.",
+  mean:"Heartfelt gratitude, for being understood.",
   song:{t:"Caresse sur l’océan", a:"Les Choristes"},
   art:{shape:"cluster", c1:"#9DB4D8", c2:"#C3B7DD", center:"#F2EBDA"}},
 
  {m:6,d:23, fr:"L'Œillet", en:"Carnation",
-  desc:"The Riviera around Cannes was once the carnation capital of Europe — every morning, trainloads of them left the coast for Paris. Its French name, œillet, means 'little eye', because it seems to look back at you.",
-  mean:"Pure love — no conditions attached.",
+  desc:"The Riviera around Cannes was once the carnation capital of Europe. Every morning, trainloads of them left the coast for Paris. Its French name, œillet, means little eye, because it seems to look back at you.",
+  mean:"Pure love, no conditions attached.",
   song:{t:"Une belle histoire", a:"Michel Fugain"},
-  note:"Tonight, as the sun goes down, Ivana Kupala begins in Ukraine — the great midsummer night of fire and flowers. Tomorrow’s page is for the wreaths.",
+  note:"Tonight, as the sun goes down, Ivana Kupala begins in Ukraine, the great midsummer night of fire and flowers. Tomorrow’s page is for the wreaths.",
   art:{shape:"double", petals:9, rings:["#D85B79","#E88BA1"], center:"#B23A57", jagged:true}},
 
  {m:6,d:24, fr:"La Verveine", en:"Verbena",
-  desc:"The Gauls and the Romans both believed verbena was magical — they used it in love potions and to bless their homes. Today the French mostly drink it as a calming tisane, but the old reputation remains.",
+  desc:"The Gauls and the Romans both believed verbena was magical. They used it in love potions and to bless their homes. Today the French mostly drink it as a calming tisane, but the old reputation remains.",
   mean:"Enchantment. (Use responsibly.)",
   song:{t:"La Valse d’Amélie", a:"Yann Tiersen (Amélie)"},
   note:"Happy Kupala! Tonight, girls in Ukraine weave flower wreaths and set them afloat on the river to read their fate in love. Consider this whole garden my wreath, floating your way.",
   art:{shape:"cluster", c1:"#B06BB3", c2:"#C98BCB", center:"#F2EBDA", tiny:true}},
 
  {m:6,d:25, fr:"La Clématite", en:"Clematis",
-  desc:"It climbs trellises and old farmhouse walls, opening star-shaped flowers as wide as your hand. French gardeners call it la reine des lianes — the queen of climbers.",
-  mean:"Beauty of the mind — being clever is attractive.",
+  desc:"It climbs trellises and old farmhouse walls, opening star shaped flowers as wide as your hand. French gardeners call it la reine des lianes, the queen of climbers.",
+  mean:"Beauty of the mind. Being clever is attractive.",
   song:{t:"Mais je t’aime", a:"Grand Corps Malade & Camille Lellouche"},
   art:{shape:"pointed", petals:6, c1:"#8B6FB8", center:"#F0E7D0", wide:true}},
 
  {m:6,d:26, fr:"Le Géranium", en:"Geranium",
-  desc:"Look at any postcard of a French village: the red on every windowsill and balcony is geranium. It blooms without complaint from May to the first frost — the most loyal flower in France.",
-  mean:"Comfort and cheerfulness — the joy of everyday things.",
+  desc:"Look at any postcard of a French village: the red on every windowsill and balcony is geranium. It blooms without complaint from May to the first frost, probably the most loyal flower in France.",
+  mean:"Comfort and cheerfulness, the joy of everyday things.",
   song:{t:"Il est où le bonheur", a:"Christophe Maé"},
   art:{shape:"round", petals:5, c1:"#D9534F", center:"#8C2B2B"}},
 
  {m:6,d:27, fr:"La Rose trémière", en:"Hollyhock",
-  desc:"On the Île de Ré and along the lanes of Brittany, hollyhocks grow taller than the doorways, straight out of cracks in the pavement. Nobody plants them — they simply decide where to live.",
-  mean:"A generous heart — and quiet ambition.",
+  desc:"On the Île de Ré and along the lanes of Brittany, hollyhocks grow taller than the doorways, straight out of cracks in the pavement. Nobody plants them, they simply decide where to live.",
+  mean:"A generous heart, and quiet ambition.",
   song:{t:"En apesanteur", a:"Calogero"},
   art:{shape:"round", petals:5, c1:"#C75C8A", center:"#F2D7E0", big:true}},
 
  {m:6,d:28, fr:"La Fleur de tilleul", en:"Linden Blossom",
-  desc:"In late June, whole French towns smell of linden trees in bloom. Proust's famous madeleine — the taste that brings back a lost world — was dipped in linden-blossom tea. The flower of memory itself.",
-  mean:"Kindness — and the sweetness of shared memories.",
+  desc:"In late June, whole French towns smell of linden trees in bloom. Proust's famous madeleine, the taste that brings back a lost world, was dipped in linden blossom tea. The flower of memory itself.",
+  mean:"Kindness, and the sweetness of shared memories.",
   song:{t:"La Bohème", a:"Charles Aznavour"},
   art:{shape:"round", petals:5, c1:"#E0DCA6", center:"#C9C06A", slim:true, small:true}},
 
  {m:6,d:29, fr:"Le Lys", en:"Lily",
-  desc:"The emblem of French royalty for eight hundred years. White, sculptural, and so heavily perfumed that one stem can fill a whole room. It does not ask for attention; it assumes it.",
-  mean:"Majesty — beauty that needs no introduction.",
+  desc:"The emblem of French royalty for eight hundred years. White, sculptural, and so heavily perfumed that one stem can fill a whole room. It never asks for attention, it simply gets it.",
+  mean:"Majesty. Beauty that needs no introduction.",
   song:{t:"Hymne à l’amour", a:"Édith Piaf"},
   art:{shape:"pointed", petals:6, c1:"#F6EFDE", stroke:"#D9CFB5", center:"#E8B33C", long:true}},
 
  {m:6,d:30, fr:"La Sauge bleue", en:"Blue Salvia",
-  desc:"Spires of deep blue that hum with bees all summer in the south of France. Of all the flowers in the old French dictionaries of meaning, this one carries the simplest message — and maybe the nicest one.",
-  mean:"« Je pense à toi » — I am thinking of you.",
+  desc:"Spires of deep blue that hum with bees all summer in the south of France. Of all the flowers in the old French dictionaries of meaning, this one carries the simplest message, and maybe the nicest one.",
+  mean:"« Je pense à toi ». I am thinking of you.",
   song:{t:"Quelqu’un m’a dit", a:"Carla Bruni"},
   art:{shape:"spike", c1:"#4A5FA5", c2:"#5C71B8"}},
 
  {m:7,d:1, fr:"La Rose rouge", en:"Red Rose",
-  desc:"There was never any doubt how this garden would end. France grows roses for the world's perfumes — the Rose de Mai, raised in the fields just behind Cannes, the gardens of Malmaison — but in the language of flowers, the red rose has only ever meant one thing.",
+  desc:"There was never any doubt how this garden would end. France grows roses for the world's perfumes, like the Rose de Mai raised in the fields just behind Cannes, but in the language of flowers the red rose has only ever meant one thing.",
   mean:"Love. (You knew that one already.)",
   song:{t:"La Vie en rose", a:"Édith Piaf"},
   art:{shape:"rose", rings:["#B7344A","#CC4D63","#E07A8C"], center:"#8E2438"},
@@ -727,7 +727,7 @@ function render(){
     const btn=document.createElement("button");
     btn.className="day-card "+(unlocked? (isOpened?"opened":"openable") :"locked");
     btn.setAttribute("aria-label",
-      unlocked? `Open ${MONTHS[f.m]} ${f.d}` : `Locked — blooms on ${MONTHS[f.m]} ${f.d}`);
+      unlocked? `Open ${MONTHS[f.m]} ${f.d}` : `Locked, blooms on ${MONTHS[f.m]} ${f.d}`);
     const accent=f.art.c1||((f.art.rings&&f.art.rings[0])||"#D8412F");
     btn.innerHTML=`
       <div class="day-num">${f.d}</div>
@@ -759,7 +759,7 @@ function openFlower(f,i){
       <span class="mlabel">In the language of flowers</span>
       <span class="mtext">${f.mean}</span>
     </div>
-    ${f.song? `<a class="song" href="${songURL(f.song)}" target="_blank" rel="noopener">🎵&nbsp;<span class="slabel">Today's song</span>&nbsp;·&nbsp;<b>${f.song.t}</b>&nbsp;—&nbsp;${f.song.a}</a>`:""}
+    ${f.song? `<a class="song" href="${songURL(f.song)}" target="_blank" rel="noopener">🎵&nbsp;<span class="slabel">Today's song</span>&nbsp;·&nbsp;<b>${f.song.t}</b>&nbsp;·&nbsp;${f.song.a}</a>`:""}
     ${f.note? `<div class="uanote">${f.note}</div>`:""}
     ${f.final? `
       <div class="scratch-wrap" id="scratchWrap">
@@ -856,7 +856,7 @@ function showToast(msg){
   const start=CONFIG.startYear*10000+610, end=CONFIG.startYear*10000+701;
   const el=document.getElementById("todayLine");
   if(tk<start) el.textContent="The first flower opens on June 10…";
-  else if(tk>end) el.textContent="The garden is in full bloom — every flower is yours now.";
+  else if(tk>end) el.textContent="The garden is in full bloom. Every flower is yours now.";
   else{
     const openCount=FLOWERS.filter(f=>tk>=flowerKey(f)).length;
     el.textContent=`${openCount} flower${openCount>1?"s have":" has"} bloomed so far.`;
